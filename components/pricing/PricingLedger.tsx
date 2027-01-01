@@ -3,19 +3,13 @@
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
-import { isPlaceholder, PLANS, ROWS, YEARLY_DISCOUNT_LABEL, type Plan } from "@/lib/pricing";
+import { PLANS, ROWS, YEARLY_DISCOUNT_LABEL, TBA, type Plan } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 function Cell({ value }: { value: string }) {
   if (value === "yes") return <Icon name="check" size={16} label="Included" className="text-primary" />;
   if (value === "no") return <span aria-label="Not included">-</span>;
-  if (isPlaceholder(value)) {
-    return (
-      <span className="border-b border-dashed border-primary" title="Placeholder, to be confirmed">
-        {value}
-      </span>
-    );
-  }
+  if (value === TBA) return <span className="text-paper/55">{value}</span>;
   return <>{value}</>;
 }
 
@@ -71,7 +65,7 @@ export default function PricingLedger({ signupHref }: { signupHref: string }) {
         <div />
         {PLANS.map((plan) => (
           <div key={plan.id} className={cn("border-t border-hairline px-4 py-5", plan.recommended && "bg-panel")}>
-            <Button href={href(plan)} external={external(plan)} variant={plan.recommended ? "primary" : "ghost"}>
+            <Button href={href(plan)} external={external(plan)} variant="ghost">
               {plan.cta.label}
             </Button>
           </div>
@@ -105,7 +99,7 @@ export default function PricingLedger({ signupHref }: { signupHref: string }) {
               ))}
             </dl>
             <div className="mt-4">
-              <Button href={href(plan)} external={external(plan)} variant={plan.recommended ? "primary" : "ghost"}>
+              <Button href={href(plan)} external={external(plan)} variant="ghost">
                 {plan.cta.label}
               </Button>
             </div>

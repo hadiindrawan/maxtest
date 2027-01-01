@@ -4,7 +4,6 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { formatReadTime, readMinutes } from "@/lib/blog";
 import { blogPosts } from "@/lib/blog-data";
-import { signupUrl } from "@/lib/links";
 import { generateMetadata as generateSEOMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -50,7 +49,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     author: { "@type": "Organization", name: "Maxtest AI" },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${process.env.NEXT_PUBLIC_SITE_URL}/blog/${post.slug}` },
   };
-  const signup = signupUrl();
 
   return (
     <div className="min-h-screen bg-ink">
@@ -81,12 +79,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <section className="border-t border-hairline px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-[680px]">
-          <h2 className="font-headline text-3xl font-extrabold tracking-tight text-paper">Ready to try it?</h2>
-          <p className="mt-3 text-paper/70">Start with Maxtest and let your agent run your tests.</p>
+          <h2 className="font-headline text-3xl font-extrabold tracking-tight text-paper">Want to see more?</h2>
+          <p className="mt-3 text-paper/70">See how your agent can run your tests with Maxtest.</p>
           <div className="mt-6">
-            <Button href={signup} external={signup.startsWith("http")}>
-              Start free
-            </Button>
+            <Button href="/features">See how it works</Button>
           </div>
         </div>
       </section>

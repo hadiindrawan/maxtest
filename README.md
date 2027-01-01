@@ -81,15 +81,15 @@ landingpage/
 Create a `.env.local` file with the following variables:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://maxtest.ai
-NEXT_PUBLIC_APP_URL=https://app.maxtest.ai
-NEXT_PUBLIC_MCP_URL=https://api.maxtest.ai
+NEXT_PUBLIC_SITE_URL=https://maxtest.id
+NEXT_PUBLIC_APP_URL=https://app.maxtest.id
+NEXT_PUBLIC_MCP_URL=https://api.maxtest.id
 ```
 
 See `.env.example`.
 
 - `NEXT_PUBLIC_SITE_URL`: public URL of this marketing site (metadata, sitemap).
-- `NEXT_PUBLIC_APP_URL`: dashboard URL; "Start free" and "Sign in" link here. If unset, signup falls back to `/pricing`.
+- `NEXT_PUBLIC_APP_URL`: dashboard URL. Not used while registration is closed.
 - `NEXT_PUBLIC_MCP_URL`: public API host serving the MCP endpoint (`/mcp` is appended). If unset, the home page shows a `<your-maxtest-host>` placeholder.
 
 ## Design System

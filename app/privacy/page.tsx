@@ -8,7 +8,7 @@ export const metadata = generateSEOMetadata({
 });
 
 export default function PrivacyPage() {
-  const lastUpdated = "January 22, 2026";
+  const lastUpdated = "January 1, 2027";
 
   return (
     <div className="flex flex-col min-h-screen bg-background-dark">
@@ -31,11 +31,11 @@ export default function PrivacyPage() {
                   1. Introduction
                 </h2>
                 <p className="leading-relaxed">
-                  Maxtest AI Inc. ("we," "our," or "us") is committed to
+                  Maxtest AI Inc. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to
                   protecting your privacy. This Privacy Policy explains how we
                   collect, use, disclose, and safeguard your information when
                   you use our AI-driven testing platform and website
-                  (collectively, the "Service").
+                  (collectively, the &quot;Service&quot;).
                 </p>
                 <p className="leading-relaxed mt-4">
                   Please read this privacy policy carefully. If you do not agree
@@ -254,7 +254,7 @@ export default function PrivacyPage() {
               {/* Children's Privacy */}
               <section>
                 <h2 className="text-2xl font-bold text-white mb-4">
-                  10. Children's Privacy
+                  10. Children&apos;s Privacy
                 </h2>
                 <p className="leading-relaxed">
                   Our Service is not intended for individuals under the age of
@@ -272,7 +272,7 @@ export default function PrivacyPage() {
                 <p className="leading-relaxed">
                   We may update our Privacy Policy from time to time. We will
                   notify you of any changes by posting the new Privacy Policy on
-                  this page and updating the "Last updated" date. You are advised
+                  this page and updating the &quot;Last updated&quot; date. You are advised
                   to review this Privacy Policy periodically for any changes.
                 </p>
               </section>
@@ -292,7 +292,6 @@ export default function PrivacyPage() {
                       support@maxtest.id
                     </a>
                   </li>
-                  <li>Address: Maxtest AI Inc., [Your Address]</li>
                 </ul>
               </section>
             </div>
