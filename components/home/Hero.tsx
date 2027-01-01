@@ -59,8 +59,8 @@ export default function Hero({ signupHref }: { signupHref: string }) {
       </div>
 
       <div className="mt-14 overflow-hidden rounded-xl border-2 border-paper/80 bg-panel shadow-[4px_4px_0_var(--color-primary)]">
-        <div className="border-b border-hairline px-4 py-2 font-mono text-xs text-paper/60">demo · launch result</div>
-        <VideoPlayer className="rounded-none border-0 shadow-none" />
+        <div className="border-b border-hairline px-4 py-2 font-mono text-xs text-paper/60">demo · 36 seconds</div>
+        <VideoPlayer />
       </div>
     </section>
   );

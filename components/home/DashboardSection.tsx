@@ -24,7 +24,7 @@ export default function DashboardSection({ screenshotSrc }: { screenshotSrc?: st
         <div className="lg:col-span-7">
           <div className="overflow-hidden rounded-xl border-2 border-paper/80 bg-panel">
             {screenshotSrc ? (
-              <Image src={screenshotSrc} alt="The Maxtest dashboard" width={1600} height={1000} className="h-auto w-full" />
+              <Image src={screenshotSrc} alt="The Maxtest dashboard showing pass rate, execution trend and outcome mix for a sample project" width={1600} height={1000} sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
             ) : (
               <div className="flex aspect-[16/10] items-center justify-center font-mono text-sm text-paper/40">
                 Screenshot coming

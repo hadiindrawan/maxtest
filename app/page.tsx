@@ -21,7 +21,7 @@ export default function Home() {
       <ConnectBlock command={connect.command} endpoint={connect.endpoint} />
       <CastSection />
       <ControlSection />
-      <DashboardSection />
+      <DashboardSection screenshotSrc="/demo/dashboard.webp" />
       <PricingTeaser />
       <FinalCta signupHref={signupHref} />
     </div>
