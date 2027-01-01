@@ -87,7 +87,7 @@ export function generateOrganizationSchema() {
     "@type": "Organization",
     name: "Maxtest AI",
     url: baseUrl,
-    logo: `${baseUrl}/logo.png`,
+    logo: `${baseUrl}/favicon-img.png`,
     description:
       "AI-driven testing platform that autonomously generates, maintains, and repairs end-to-end test suites",
     sameAs: [
@@ -111,11 +111,6 @@ export function generateSoftwareApplicationSchema() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: "127",
     },
   };
 }

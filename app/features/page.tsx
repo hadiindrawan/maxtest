@@ -6,7 +6,6 @@ import SectionRail from "@/components/ui/SectionRail";
 import Chapter from "@/components/product/Chapter";
 import Link from "next/link";
 import { generateBreadcrumbSchema, generateMetadata as generateSEOMetadata } from "@/lib/seo";
-import { signupUrl } from "@/lib/links";
 import { CHAPTERS, PLATFORM_ITEMS, PRODUCT } from "@/lib/product-content";
 
 export const metadata = generateSEOMetadata({
@@ -23,7 +22,6 @@ export default function FeaturesPage() {
     { name: "Home", url: "/" },
     { name: "Product", url: "/features" },
   ]);
-  const signup = signupUrl();
 
   return (
     <div className="min-h-screen bg-ink">
@@ -67,12 +65,7 @@ export default function FeaturesPage() {
       <Section className="pb-20">
         <h2 className="font-headline text-4xl font-extrabold tracking-tight text-paper">{PRODUCT.ctaTitle}</h2>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button href={signup} external={signup.startsWith("http")}>
-            Start free
-          </Button>
-          <Button href="/documentation" variant="ghost">
-            Read the MCP docs
-          </Button>
+          <Button href="/documentation">Read the MCP docs</Button>
         </div>
       </Section>
     </div>

@@ -8,7 +8,7 @@ export const metadata = generateSEOMetadata({
 });
 
 export default function TermsPage() {
-  const lastUpdated = "January 22, 2026";
+  const lastUpdated = "January 1, 2027";
 
   return (
     <div className="flex flex-col min-h-screen bg-background-dark">
@@ -31,10 +31,10 @@ export default function TermsPage() {
                   1. Agreement to Terms
                 </h2>
                 <p className="leading-relaxed">
-                  These Terms and Conditions ("Terms") constitute a legally
-                  binding agreement between you and Maxtest AI Inc. ("Maxtest,"
-                  "we," "us," or "our") concerning your access to and use of the
-                  Maxtest platform and services (the "Service").
+                  These Terms and Conditions (&quot;Terms&quot;) constitute a legally
+                  binding agreement between you and Maxtest AI Inc. (&quot;Maxtest,&quot;
+                  &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) concerning your access to and use of the
+                  Maxtest platform and services (the &quot;Service&quot;).
                 </p>
                 <p className="leading-relaxed mt-4">
                   By accessing or using the Service, you agree to be bound by
@@ -114,7 +114,7 @@ export default function TermsPage() {
                   <li>All fees are non-refundable except as required by law</li>
                   <li>You authorize us to charge your payment method automatically</li>
                   <li>Failure to pay may result in suspension or termination of your account</li>
-                  <li>We reserve the right to modify pricing with 30 days' notice</li>
+                  <li>We reserve the right to modify pricing with 30 days&apos; notice</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold text-white mb-3 mt-6">
@@ -215,7 +215,7 @@ export default function TermsPage() {
                   7. Warranties and Disclaimers
                 </h2>
                 <p className="leading-relaxed uppercase">
-                  THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY
+                  THE SERVICE IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT ANY
                   WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING
                   BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
                   PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
@@ -295,15 +295,12 @@ export default function TermsPage() {
                   11. Governing Law and Dispute Resolution
                 </h2>
                 <p className="leading-relaxed">
-                  These Terms shall be governed by and construed in accordance
-                  with the laws of [Your Jurisdiction], excluding its conflicts
-                  of law provisions.
+                  These Terms are governed by applicable law.
                 </p>
                 <p className="leading-relaxed mt-4">
-                  Any disputes arising from these Terms or the Service shall be
-                  resolved through binding arbitration in accordance with the
-                  rules of [Arbitration Organization], except that either party
-                  may seek injunctive relief in court.
+                  If you have a dispute about these Terms or the Service, please
+                  contact us first at support@maxtest.id so we can try to
+                  resolve it with you directly.
                 </p>
               </section>
 
@@ -360,7 +357,6 @@ export default function TermsPage() {
                       support@maxtest.id
                     </a>
                   </li>
-                  <li>Address: Maxtest AI Inc., [Your Address]</li>
                 </ul>
               </section>
             </div>

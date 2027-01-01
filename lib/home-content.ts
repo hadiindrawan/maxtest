@@ -122,7 +122,7 @@ export const DASHBOARD = {
 };
 
 export const PRICING_TEASER = {
-  line: "Free to start. Pay for what you run.",
+  line: "Pay for what you run.",
   cta: "See pricing",
 };
 

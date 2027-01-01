@@ -24,7 +24,7 @@ export const PRODUCT = {
   title: "From ticket to report, without leaving your editor.",
   lede: "One test's life in four chapters. Each one shows the real tool calls.",
   platformTitle: "Also in the platform",
-  ctaTitle: "Try Maxtest today.",
+  ctaTitle: "Want the details?",
 };
 
 export const CHAPTERS: ChapterData[] = [

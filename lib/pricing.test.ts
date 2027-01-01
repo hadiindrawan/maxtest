@@ -1,7 +1,8 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { BANNED_PHRASES } from "./home-content.ts";
-import { FAQ, isPlaceholder, PLANS, publishableFaq, ROWS } from "./pricing.ts";
+import { FAQ, PLANS, PRICING, ROWS, TBA } from "./pricing.ts";
 
 test("there are three plans and exactly one is recommended", () => {
   assert.deepEqual(PLANS.map((p) => p.id), ["free", "pro", "team"]);
@@ -30,23 +31,15 @@ test("the FAQ repeats that policy and is not left as a placeholder", () => {
   assert.ok(!/\[[^\]]+\]/.test(item!.answer));
 });
 
-test("meter values for Free and Pro are visible placeholders; Team is custom", () => {
+test("undecided Free and Pro limits say so; Team is custom", () => {
   for (const id of ["free", "pro"] as const) {
     const plan = PLANS.find((p) => p.id === id)!;
-    assert.ok(isPlaceholder(plan.values.runnerMinutes), `${id} runner minutes`);
-    assert.ok(isPlaceholder(plan.values.testRuns), `${id} test runs`);
+    assert.equal(plan.values.runnerMinutes, TBA, `${id} runner minutes`);
+    assert.equal(plan.values.testRuns, TBA, `${id} test runs`);
   }
   const team = PLANS.find((p) => p.id === "team")!;
   assert.equal(team.values.runnerMinutes, "Custom");
   assert.equal(team.values.testRuns, "Custom");
-});
-
-test("isPlaceholder only matches a fully bracketed value", () => {
-  assert.equal(isPlaceholder("[300]"), true);
-  assert.equal(isPlaceholder("[3,000]"), true);
-  assert.equal(isPlaceholder("300"), false);
-  assert.equal(isPlaceholder("Custom [x]"), false);
-  assert.equal(isPlaceholder(""), false);
 });
 
 test("prices keep today's values, yearly is cheaper than monthly for Pro", () => {
@@ -70,14 +63,17 @@ test("the FAQ describes the two meters and never repeats the old contradictory c
   for (const phrase of BANNED_PHRASES) assert.ok(!text.includes(phrase), phrase);
 });
 
-test("FAQ answers that still need a number are bracketed so they can be found", () => {
-  const bracketed = FAQ.filter((f) => /\[[^\]]+\]/.test(f.answer));
-  assert.ok(bracketed.length >= 2);
+test("no [placeholder] text is left where visitors or search engines can see it", () => {
+  const pricing = [
+    ...Object.values(PRICING),
+    ...PLANS.flatMap((p) => Object.values(p.values)),
+    ...ROWS.flatMap((r) => [r.label, r.note ?? ""]),
+    ...FAQ.flatMap((f) => [f.question, f.answer]),
+  ];
+  for (const text of pricing) assert.ok(!/\[[^\]]+\]/.test(text), text);
+  for (const page of ["terms", "privacy"]) {
+    const source = readFileSync(new URL(`../app/${page}/page.tsx`, import.meta.url), "utf8");
+    assert.deepEqual(source.match(/\[[A-Z][^\]]*\]/g) ?? [], [], page);
+  }
 });
 
-test("structured data only includes FAQ answers with no unfilled placeholder", () => {
-  const items = publishableFaq(FAQ);
-  assert.ok(items.length >= 3 && items.length < FAQ.length);
-  for (const item of items) assert.ok(!/\[[^\]]+\]/.test(`${item.question} ${item.answer}`), item.question);
-  assert.ok(items.some((i) => i.question === "What counts as a runner minute?"));
-});

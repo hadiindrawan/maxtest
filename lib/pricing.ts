@@ -3,10 +3,8 @@ export type RowId = "runnerMinutes" | "testRuns" | "users" | "integrations" | "s
 
 export const YEARLY_DISCOUNT_LABEL = "−20%";
 
-/** Meter cells written in square brackets are placeholders the owner replaces. */
-export function isPlaceholder(value: string): boolean {
-  return /^\[[^\]]+\]$/.test(value);
-}
+/** Shown for limits that are not decided yet. Replace with the real number, never with a guess. */
+export const TBA = "To be announced";
 
 export const RUNNER_MINUTES_NOTE =
   "Runner minutes count runs on Maxtest's runner only. Results pushed in from your own CI or machine are unmetered.";
@@ -29,7 +27,7 @@ export interface Plan {
   usd?: { monthly: string; yearly: string };
   /** `href: "signup"` means the signup URL; anything else is used as is. */
   cta: { label: string; href: string };
-  /** "yes" renders a check, "no" renders a dash, bracketed values are placeholders. */
+  /** "yes" renders a check, "no" renders a dash, anything else is shown as is. */
   values: Record<RowId, string>;
 }
 
@@ -40,10 +38,10 @@ export const PLANS: Plan[] = [
     recommended: false,
     price: { monthly: "Rp 0", yearly: "Rp 0" },
     usd: { monthly: "~$0 USD", yearly: "~$0 USD" },
-    cta: { label: "Start free", href: "signup" },
+    cta: { label: "Not open yet", href: "signup" },
     values: {
-      runnerMinutes: "[300]",
-      testRuns: "[500]",
+      runnerMinutes: TBA,
+      testRuns: TBA,
       users: "3",
       integrations: "Limited",
       support: "Community",
@@ -57,10 +55,10 @@ export const PLANS: Plan[] = [
     recommended: true,
     price: { monthly: "Rp 1.199.999", yearly: "Rp 959.999" },
     usd: { monthly: "~$71 USD", yearly: "~$57 USD" },
-    cta: { label: "Start Pro", href: "signup" },
+    cta: { label: "Not open yet", href: "signup" },
     values: {
-      runnerMinutes: "[3,000]",
-      testRuns: "[10,000]",
+      runnerMinutes: TBA,
+      testRuns: TBA,
       users: "10",
       integrations: "yes",
       support: "Priority",
@@ -89,14 +87,14 @@ export const PLANS: Plan[] = [
 export const PRICING = {
   eyebrow: "Pricing",
   title: "Pay for what you run.",
-  lede: "Two meters: runner minutes on the Pancake Runner and test runs per month. Start free and move up when you need more.",
+  lede: "Two meters: runner minutes on the Pancake Runner and test runs per month. Registration is closed for now, so treat these plans as a preview.",
   faqTitle: "Questions",
 };
 
 export const FAQ = [
   {
     question: "Can I try Maxtest before paying?",
-    answer: "Yes. The Free plan includes [300] runner minutes and [500] test runs per month. Start there and move to Pro when you need more.",
+    answer: "Not right now. Registration is closed while we work on what's next. A Free plan is planned, and its monthly limits will be listed on this page.",
   },
   {
     question: "What counts as a runner minute?",
@@ -104,11 +102,11 @@ export const FAQ = [
   },
   {
     question: "What counts as a test run?",
-    answer: "[Define precisely]: one execution of a test case, whether you start it from the dashboard or from your agent.",
+    answer: "One execution of a test case, whether you start it from the dashboard or from your agent.",
   },
   {
     question: "What happens when I reach a limit?",
-    answer: "You'll be notified as you approach a limit and can move to Pro at any time. [Confirm what happens at the limit: runs pause or overage applies.]",
+    answer: "You'll be notified as you approach a limit and can move to Pro at any time. We are still deciding what happens to runs past the limit.",
   },
   {
     question: "Can I cancel anytime?",
@@ -119,8 +117,3 @@ export const FAQ = [
     answer: "Yes. Yearly billing saves 20% on paid plans.",
   },
 ];
-
-/** FAQ items safe to publish in structured data: anything still holding a [placeholder] stays out of search results. */
-export function publishableFaq<T extends { question: string; answer: string }>(items: readonly T[]): T[] {
-  return items.filter((item) => !/\[[^\]]+\]/.test(`${item.question} ${item.answer}`));
-}

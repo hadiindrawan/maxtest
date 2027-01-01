@@ -7,7 +7,7 @@ import { HERO } from "@/lib/home-content";
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string>;
 
-export default function Hero({ signupHref }: { signupHref: string }) {
+export default function Hero() {
   const typedWidth = `${HERO.prompt.length + 1}ch`;
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pt-20">
@@ -20,9 +20,7 @@ export default function Hero({ signupHref }: { signupHref: string }) {
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/70">{HERO.sub}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={signupHref} external={signupHref.startsWith("http")}>
-              Start free
-            </Button>
+            <Button href="/features">See how it works</Button>
             <Button href="/documentation" variant="ghost">
               Read the MCP docs
             </Button>

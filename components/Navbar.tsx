@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import Character from "@/components/ui/Character";
-import { loginUrl, signupUrl } from "@/lib/links";
+import { CONTACT_URL } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -16,9 +16,6 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const signup = signupUrl();
-  const login = loginUrl();
-  const isExternal = (url: string) => url.startsWith("http");
 
   return (
     <nav className="relative z-50 w-full border-b border-hairline bg-ink">
@@ -34,11 +31,8 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a href={login} className="text-sm font-bold text-paper hover:text-primary">
-            Sign in
-          </a>
-          <Button href={signup} external={isExternal(signup)} className="h-9">
-            Start free
+          <Button href={CONTACT_URL} external className="h-9">
+            Contact us
           </Button>
         </div>
 
@@ -80,11 +74,8 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="flex gap-3 pt-3">
-            <a href={login} className="flex h-11 flex-1 items-center justify-center rounded-lg border-2 border-hairline text-sm font-bold text-paper">
-              Sign in
-            </a>
-            <Button href={signup} external={isExternal(signup)} className="flex-1">
-              Start free
+            <Button href={CONTACT_URL} external className="flex-1">
+              Contact us
             </Button>
           </div>
         </div>
